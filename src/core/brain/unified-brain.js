@@ -9,7 +9,7 @@ class UnifiedBrain {
     this.providerRouter = options.providerRouter;
     this.toolRegistry = options.toolRegistry;
     this.permissionManager = options.permissionManager;
-    this.version = '11.0.3';
+    this.version = '12.0.0';
   }
 
   async respond(input) {
