@@ -359,7 +359,7 @@ function createApp() {
 
     const failures = [];
 
-    // V11.0 default cloud priority: Gemini first, OpenAI backup, then local Ollama.
+    // V12.0 default cloud priority: Gemini first, OpenAI backup, then local Ollama.
     if (hasGeminiCredentials()) {
       try {
         return await geminiChat(message, language, context);
@@ -393,7 +393,7 @@ function createApp() {
   const toolRegistry = new ToolRegistry({
     permissionManager,
     getRuntimeStatus: () => ({
-      version: '11.1.1',
+      version: '12.0.0',
       providers: {
         geminiConfigured: hasGeminiCredentials(),
         openaiConfigured: Boolean(openAiConfig().apiKey),
@@ -410,7 +410,7 @@ function createApp() {
 
   app.get('/api/health', (req, res) => {
     res.json({
-      status: 'ok', service: 'ANJANA AI', version: '11.1.1',
+      status: 'ok', service: 'ANJANA AI', version: '12.0.0',
       core: core.getStatus(),
       brain: brain.getStatus(),
       features: {
@@ -477,7 +477,7 @@ function createApp() {
     try {
       const ollama = await ai.status();
       res.json({
-        version: '11.1.1',
+        version: '12.0.0',
         provider: process.env.AI_PROVIDER || 'hybrid',
         openaiModel: openAiConfig().model,
         geminiModel: process.env.GEMINI_MODEL || (hasLegacyGeminiConfig() ? process.env.OPENAI_MODEL : '') || 'gemini-3.8-flash',
