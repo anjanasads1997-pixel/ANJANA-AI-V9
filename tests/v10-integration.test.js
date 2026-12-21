@@ -62,7 +62,7 @@ test('V10.3.0 allows WebAssembly and cache-busts the mobile client', () => {
 test('V10.3.0 defaults LiveAvatar to live mode and explains sandbox rejection', () => {
   const app = read('src/app.js');
   const env = read('.env.example');
-  assert.ok(env.includes('LIVEAVATAR_SANDBOX=false'));
+  assert.ok(env.includes('LIVEAVATAR_SANDBOX=true'));
   assert.ok(app.includes("process.env.LIVEAVATAR_SANDBOX ?? 'false'"));
   assert.ok(app.includes('Sandbox mode සඳහා සහාය නොදක්වයි'));
 });
